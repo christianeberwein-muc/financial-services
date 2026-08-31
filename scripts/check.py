@@ -4,7 +4,7 @@ Lint all plugin + managed-agent manifests and verify cross-file references.
 
 Checks:
   1. Every *.yaml under managed-agents/ parses.
-  2. Every plugin.json / marketplace.json / steering-examples.json parses.
+  2. Every plugin.json / marketplace.json / steering-examples.json / .mcp.json parses.
   3. Every <vertical>/agents/*.md has valid YAML frontmatter with name + description.
   4. Every system.file, skills[].path, callable_agents[].manifest in agent.yaml
      and subagent yamls resolves to an existing file/dir.
@@ -79,6 +79,7 @@ json_globs = [
     ".claude-plugin/marketplace.json",
     "plugins/**/.claude-plugin/plugin.json",
     "managed-agent-cookbooks/*/steering-examples.json",
+    "plugins/**/.mcp.json",
 ]
 for pat in json_globs:
     for jf in sorted(ROOT.glob(pat)):
